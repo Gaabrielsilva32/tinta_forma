@@ -17,7 +17,6 @@ grav = 0.25;
 chao           = false;
 peguei_powerup = false;
 
-
 //vars inputs
 right           = false;
 left            = false;
@@ -36,6 +35,10 @@ var _layer      = layer_tilemap_get_id("tl_level");
 
 //variavel que quarda as colisões que eu tenho no jogo
 colisoes        = [obj_parede, _layer];
+
+//var pra pegar o id da camada de tile set de tinta
+tl_tinta_id		= layer_tilemap_get_id("tl_tinta");
+
 
 //iniciando o efeito mola
 inicio_ef_mola();
@@ -91,6 +94,8 @@ checa_chao = function()
 {   
     
     chao = place_meeting(x, y + 1, colisoes);
+	
+	chao_tinta = place_meeting(x, y + 1, tl_tinta_id);
     
 }
 
@@ -275,7 +280,7 @@ estado_parado = function(){
     }
     
     //se apertei shift
-    if (power_tinta && peguei_powerup)
+    if (power_tinta && peguei_powerup && chao_tinta)
     {
         //vou para o estado de entrar na tinta
         estado = estado_player_tinta_entrar;
@@ -319,7 +324,7 @@ estado_movendo = function(){
     }
     
     //se apertar shift
-    if (power_tinta && peguei_powerup)
+    if (power_tinta && peguei_powerup && tl_tinta_toquei)
     {
         //vou pro estado de entrar na tinta
         estado = estado_player_tinta_entrar;
