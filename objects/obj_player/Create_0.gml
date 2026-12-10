@@ -324,7 +324,7 @@ estado_movendo = function(){
     }
     
     //se apertar shift
-    if (power_tinta && peguei_powerup && tl_tinta_toquei)
+    if (power_tinta && peguei_powerup && chao_tinta)
     {
         //vou pro estado de entrar na tinta
         estado = estado_player_tinta_entrar;
