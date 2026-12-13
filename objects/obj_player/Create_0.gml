@@ -15,6 +15,12 @@ grav = 0.25;
 //vars controles
 //verfica se estou no chão
 chao           = false;
+
+//var pra pegar o id da camada de tile set de tinta
+tl_tinta_id		= layer_tilemap_get_id("tl_tinta");
+
+
+
 peguei_powerup = false;
 
 //vars inputs
@@ -35,10 +41,6 @@ var _layer      = layer_tilemap_get_id("tl_level");
 
 //variavel que quarda as colisões que eu tenho no jogo
 colisoes        = [obj_parede, _layer];
-
-//var pra pegar o id da camada de tile set de tinta
-tl_tinta_id		= layer_tilemap_get_id("tl_tinta");
-
 
 //iniciando o efeito mola
 inicio_ef_mola();
@@ -94,8 +96,9 @@ checa_chao = function()
 {   
     
     chao = place_meeting(x, y + 1, colisoes);
-	
-	chao_tinta = place_meeting(x, y + 1, tl_tinta_id);
+    
+    //checo se tem tl de tinta embaixo de mim
+    chao_tinta = place_meeting(x, y + 1, tl_tinta_id);
     
 }
 
@@ -333,6 +336,7 @@ estado_movendo = function(){
 }
 
 
+
 //método do estado pulando
 estado_pulando = function(){
     
@@ -484,7 +488,8 @@ estado_player_tinta_entrar = function(){
 }
 
 //estado de loop na tinta/o player tá na tinta
-estado_player_tinta_loop = function(){
+estado_player_tinta_loop = function()
+{
     
     //troco a sprite
     troca_sprite(spr_player_tinta_loop);
@@ -500,8 +505,10 @@ estado_player_tinta_loop = function(){
     //o dir não. Ao virar 0, fica 0 * 19, que é 0, ou seja,
     //ele verifica em baixo da sprite, que tem chão
     //ent eu posso andar de novo
-    var _pare = !place_meeting(x + (velh * 9), y + 1, colisoes);
+    var _pare = !place_meeting(x + (velh * 9), y + 1, tl_tinta_id);
      
+    
+    //show_debug_message(_pare);
     
     //zero a velh
     if (_pare)
