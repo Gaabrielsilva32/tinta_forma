@@ -575,7 +575,8 @@ roda_debug = function(){
 }
 
 //metodo para ativar o debug
-ativa_debug = function(){
+ativa_debug = function()
+{
     
     
     //Se não estou no modo debug

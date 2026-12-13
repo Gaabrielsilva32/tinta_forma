@@ -10,7 +10,7 @@ image_angle = direction;
 if (!voltar)
 { 
     //diminuo a velocidade
-    speed -= 0.07
+    speed -= 0.1
     
     //se a minha velocidade for zerada
     if (speed <= 0) 
@@ -35,6 +35,10 @@ else //se ela foi zerada
     
     if (_player)
     {
+        
+        //screenchake, maaano
+        screenshake(2);
+        
         instance_destroy();
         
         with (_player) 
