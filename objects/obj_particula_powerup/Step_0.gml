@@ -29,7 +29,7 @@ if (!voltar)
 else //se ela foi zerada
 {
     //ganho velocidade
-    speed += .1;
+    speed += .3;
     
     var _player = instance_place(x, y, obj_player);
     
