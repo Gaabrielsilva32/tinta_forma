@@ -6,3 +6,6 @@
 draw_sprite_ext(sprite_index, image_index, x, y, xscale * dir, yscale, image_angle, image_blend, image_alpha);
 
 //draw_text(x, y -15, chao_tinta);
+
+//debug da mascara de colisão
+draw_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, true);

@@ -499,6 +499,8 @@ estado_player_tinta_loop = function()
     velv = 0;
     
         
+    //muda a máscara do player para a máscara da tinta
+    mask_index = spr_player_tinta_loop
     
     //var que vê se na minha frente - embaixo de mim, não tem chão
     //obs: coloquei o meu velh no lugar do dir, porque o velh vira 0
@@ -535,6 +537,9 @@ estado_player_tinta_sair = function(){
     
     //troco a sprite
     troca_sprite(spr_player_tinta_sair);
+    
+    //resetando a máscara de colisão do player
+    mask_index = spr_player_idle
     
     velh = 0;
     
