@@ -9,8 +9,8 @@
   "name":"obj_tocha",
   "overriddenProperties":[],
   "parent":{
-    "name":"Decoracoes",
-    "path":"folders/Objetos/Decoracoes.yy",
+    "name":"Level",
+    "path":"folders/Objetos/Level.yy",
   },
   "parentObjectId":null,
   "persistent":false,

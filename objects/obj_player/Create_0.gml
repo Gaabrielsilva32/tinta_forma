@@ -9,6 +9,9 @@ velv     = 0;
 max_velv = 3.6;
 vel      = 2;
 
+//contador de chaves
+qnt_chaves = 0
+
 //gavidade do player
 grav = 0.25;
 
@@ -149,6 +152,38 @@ aplica_velocidade_player = function()
         
         //limitando o meu velv
         velv = clamp(velv, -max_velv, max_velv);
+        
+    }
+    
+}
+
+//estado de pegar chave
+pega_chave = function()
+{ 
+    
+    //ganho uma chave
+    qnt_chaves++;
+    
+}
+
+
+//metodo de abrir porta
+abre_porta = function()
+{
+    
+    //pegando o id da porta que eu estou encostando
+    //e ao mesmo tempo, verificando se estou colidindo com a porta
+    // x + velh, velh diz pra onde eu estou olhando
+    var _porta = instance_place(x + velh, y, obj_porta);
+    
+    //se eu colidi com a porta
+    if (_porta)
+    {
+        //a porta se destrói
+        instance_destroy(_porta);
+        
+        //perco moeda
+        qnt_chaves--;
         
     }
     
@@ -301,6 +336,8 @@ estado_movendo = function(){
     //denifinindo a sprite
     troca_sprite(spr_player_move);
     
+    //estado pra eu abrir as portas
+    abre_porta();
     
     //se a minha velh é zero
     //ou seja, se estou parado
