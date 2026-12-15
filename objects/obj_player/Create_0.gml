@@ -179,11 +179,17 @@ abre_porta = function()
     //se eu colidi com a porta
     if (_porta)
     {
-        //a porta se destrói
-        instance_destroy(_porta);
         
-        //perco moeda
-        qnt_chaves--;
+        //se eu ao menos uma chave e a porta está fechada
+        if (qnt_chaves > 0 && obj_porta.estado == "fechada")
+        {
+            //a porta muda de estado
+            //vai pro abrindo
+            obj_porta.estado = "abrindo";
+            
+            //perco chave
+            qnt_chaves--;
+        }
         
     }
     

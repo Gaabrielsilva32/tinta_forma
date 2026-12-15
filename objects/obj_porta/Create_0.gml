@@ -1,22 +1,16 @@
 //estado da porta
-estado = "parada"
+estado = "fechada"
 
 //tempo em que a porta vai ficar subindo 
 timer = 60;
 
 //velocidade da porta
-velv = 0.55;
+velv = 0;
 
 
 //onde estão os estados da porta
 maquina_de_estados = function()
 {
-    
-    //movo a porta de acordo com a velv
-    y -= velv;
-    
-    //subitraindo o timer gradualmente
-    timer--;
     
     //iniciando o switch
     //estou verificando a var estado
@@ -37,16 +31,23 @@ maquina_de_estados = function()
     
         case ("abrindo"):
         {
-            //velv atualizada
-            velv = velv;  
             
+            //definindo um novo valor para a velv
+            velv = 0.55;
+            
+            //movo a porta
+            y -= velv;
+            
+            //timer é igual ao valor de cima (60)
             timer = timer;
             
-            show_debug_message(timer);
+            //subitraindo o timer gradualmente
+            timer--;
             
-            //se o tempo ainda não acabou
+            //se o tempo acabou
             if (timer < 0)
             {
+                //vou para o estado de parado
                  estado = "parada";
             }
            
@@ -56,6 +57,7 @@ maquina_de_estados = function()
         case ("parada"):
         {
             //zero a velv
+            //paro
             velv = 0;
             
         }    
