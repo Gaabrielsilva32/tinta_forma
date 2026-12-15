@@ -38,6 +38,14 @@ maquina_de_estados = function()
             //movo a porta
             y -= velv;
             
+            
+            //screanshake
+            screenshake(3);
+            
+            //tremendo um pouco a porta
+            x = xstart + random_range(-1, 1);
+            
+            
             //timer é igual ao valor de cima (60)
             timer = timer;
             
@@ -48,18 +56,20 @@ maquina_de_estados = function()
             if (timer < 0)
             {
                 //vou para o estado de parado
-                 estado = "parada";
+                 estado = "aberta";
             }
            
         }
         break;
     
-        case ("parada"):
+        case ("aberta"):
         {
             //zero a velv
             //paro
             velv = 0;
             
+            //retomo o x para o valor inicial
+            x = xstart;
         }    
         break; 
     }
