@@ -78,6 +78,11 @@ maquina_de_estados = function()
     
         case ("aberta"):
         {
+            
+            //destuo a particula da porta
+            part_system_destroy(ps);
+            
+            
             //zero a velv
             //paro
             velv = 0;
