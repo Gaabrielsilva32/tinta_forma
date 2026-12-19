@@ -7,6 +7,8 @@ timer = 60;
 //velocidade da porta
 velv = 0;
 
+//var pra guardar o sistema de particula
+ps = noone;
 
 //onde estão os estados da porta
 maquina_de_estados = function()
@@ -37,6 +39,18 @@ maquina_de_estados = function()
             
             //movo a porta
             y -= velv;
+            
+            
+            //se o sistema de particula não existe
+            if (!part_system_exists(ps))
+            {
+                //eu crio ele
+                ps = part_system_create(ps_particula_porta);
+                
+                //posição certa
+                part_system_position(ps, x, y - sprite_height / 2);
+                
+            }
             
             
             //screanshake
